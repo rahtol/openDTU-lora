@@ -26,6 +26,11 @@ HoymilesClass Hoymiles;
 
 void HoymilesClass::init()
 {
+    pinMode(GPIO_NUM_12, OUTPUT);
+    pinMode(GPIO_NUM_14, OUTPUT);
+    digitalWrite(GPIO_NUM_12, HIGH); // Deselect SX1278 chip
+    digitalWrite(GPIO_NUM_14, LOW); // Hold SX1278 Chip in reset
+
     _pollInterval = 0;
     _radioNrf.reset(new HoymilesRadio_NRF());
     _radioCmt.reset(new HoymilesRadio_CMT());
