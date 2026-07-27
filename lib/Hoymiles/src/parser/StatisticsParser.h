@@ -154,6 +154,8 @@ public:
     bool getYieldDayCorrection() const;
     void setYieldDayCorrection(const bool enabled);
 
+    size_t getPayload(uint8_t* buffer, const size_t bufferSize) const;
+
 private:
     void zeroFields(const FieldId_t* fields);
 

@@ -367,6 +367,11 @@ void StatisticsParser::setYieldDayCorrection(const bool enabled)
     _enableYieldDayCorrection = enabled;
 }
 
+size_t StatisticsParser::getPayload(uint8_t* buffer, const size_t bufferSize) const
+{
+    return _statisticLength > bufferSize ? 0 : memcpy(buffer, _payloadStatistic, _statisticLength) ? _statisticLength : 0;
+}
+
 void StatisticsParser::zeroFields(const FieldId_t* fields)
 {
     // Loop all channels

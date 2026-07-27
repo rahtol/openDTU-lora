@@ -8,6 +8,7 @@
 #include "SunPosition.h"
 #include <Hoymiles.h>
 #include <SpiManager.h>
+#include <LoRa.h>
 
 #undef TAG
 static const char* TAG = "invertersetup";
@@ -36,11 +37,20 @@ void InverterSettingsClass::init(Scheduler& scheduler)
 
     // Initialize NRF24 if configured
     if (PinMapping.isValidNrf24Config()) {
-        ESP_LOGI(TAG, "NRF: Initialize communication");
         auto spi_bus = SpiManagerInst.claim_bus_arduino();
         ESP_ERROR_CHECK(spi_bus ? ESP_OK : ESP_FAIL);
 
         SPIClass* spiClass = new SPIClass(*spi_bus);
+
+        LoRa.setSPI(*spiClass);
+        LoRa.setPins(12, 14, 2);
+        if (LoRa.begin(433E6)) {
+            ESP_LOGI(TAG, "LoRa: Initialized");
+        } else {
+            ESP_LOGE(TAG, "LoRa: Initialization failed");
+        }
+
+        ESP_LOGI(TAG, "NRF: Initialize communication");
         spiClass->begin(pin.nrf24_clk, pin.nrf24_miso, pin.nrf24_mosi, pin.nrf24_cs);
         Hoymiles.initNRF(spiClass, pin.nrf24_en, pin.nrf24_irq);
     }
