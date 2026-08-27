@@ -1,0 +1,12 @@
+{
+	"loraParams": {
+		"frequency": 433E+6,
+		"spreadingFactor" : 7,
+		"signalBandwidth" : 7,
+		"codingRate" : 8,
+		"txPower" : 15,
+		"preambleLength": 8,
+		"syncWord": 18,
+		"enableCrc":true
+	}
+}

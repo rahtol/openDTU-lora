@@ -198,6 +198,11 @@ export default defineComponent({
                     descr: 'Language Pack (pack.lang.json)',
                     template: { meta: 'object' } as Schema,
                 },
+                {
+                    name: 'config-lora.json',
+                    descr: 'LoRa Parameters (config-lora.json)',
+                    template: { loraParams: 'object' } as Schema,
+                },
             ],
             isValidJson: false,
         };

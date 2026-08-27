@@ -9,6 +9,7 @@
 #include <Hoymiles.h>
 #include <SpiManager.h>
 #include <LoRa.h>
+#include "LoraConfig.h"
 
 #undef TAG
 static const char* TAG = "invertersetup";
@@ -44,10 +45,48 @@ void InverterSettingsClass::init(Scheduler& scheduler)
 
         LoRa.setSPI(*spiClass);
         LoRa.setPins(12, 14, 2);
-        if (LoRa.begin(433E6)) {
+        LoraConfig.loadConfig();
+        long frequency = LoraConfig.getFrequency();
+        ESP_LOGI(TAG, "LoRa: Initialize communication at %ld Hz", frequency);
+        if (LoRa.begin(frequency)) {
             ESP_LOGI(TAG, "LoRa: Initialized");
         } else {
             ESP_LOGE(TAG, "LoRa: Initialization failed");
+        }
+        int sf;
+        if (LoraConfig.getSpreadingFactor(sf)) {
+            ESP_LOGI(TAG, "LoRa: Setting spreading factor to %d", sf);
+            LoRa.setSpreadingFactor(sf);
+        }
+        int bw;
+        if (LoraConfig.getSignalBandwidth(bw)) {
+            ESP_LOGI(TAG, "LoRa: Setting signal bandwidth to %d", bw);
+            LoRa.setSignalBandwidth(bw);
+        }
+        int cr;
+        if (LoraConfig.getCodingRate(cr)) {
+            ESP_LOGI(TAG, "LoRa: Setting coding rate to %d", cr);
+            LoRa.setCodingRate4(cr);
+        }
+        int pl;
+        if (LoraConfig.getPreambleLength(pl)) {
+            ESP_LOGI(TAG, "LoRa: Setting preamble length to %d", pl);
+            LoRa.setPreambleLength(pl);
+        }
+        bool enableCrc;
+        if (LoraConfig.getEnableCrc(enableCrc) && enableCrc) {
+            ESP_LOGI(TAG, "LoRa: Enabling CRC");
+            LoRa.enableCrc();
+        }
+        int txPower;
+        if (LoraConfig.getTxPower(txPower)) {
+            ESP_LOGI(TAG, "LoRa: Setting TX power to %d", txPower);
+            LoRa.setTxPower(txPower);
+        }
+        int syncWord;
+        if (LoraConfig.getSyncWord(syncWord)) {
+            ESP_LOGI(TAG, "LoRa: Setting sync word to 0x%02X", syncWord);
+            LoRa.setSyncWord(syncWord);
         }
 
         ESP_LOGI(TAG, "NRF: Initialize communication");

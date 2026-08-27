@@ -31,10 +31,6 @@ void WebApiFileClass::init(AsyncWebServer& server, Scheduler& scheduler)
 
 void WebApiFileClass::onFileListGet(AsyncWebServerRequest* request)
 {
-    if (!WebApi.checkCredentials(request)) {
-        return;
-    }
-
     AsyncJsonResponse* response = new AsyncJsonResponse();
     auto& root = response->getRoot();
     auto data = root.to<JsonArray>();
@@ -58,10 +54,6 @@ void WebApiFileClass::onFileListGet(AsyncWebServerRequest* request)
 
 void WebApiFileClass::onFileGet(AsyncWebServerRequest* request)
 {
-    if (!WebApi.checkCredentials(request)) {
-        return;
-    }
-
     String requestFile = CONFIG_FILENAME;
     if (request->hasParam("file")) {
         String name = "/" + request->getParam("file")->value();
@@ -78,10 +70,6 @@ void WebApiFileClass::onFileGet(AsyncWebServerRequest* request)
 
 void WebApiFileClass::onFileDelete(AsyncWebServerRequest* request)
 {
-    if (!WebApi.checkCredentials(request)) {
-        return;
-    }
-
     AsyncJsonResponse* response = new AsyncJsonResponse();
     JsonDocument root;
     if (!WebApi.parseRequestData(request, response, root)) {
@@ -152,10 +140,6 @@ void WebApiFileClass::onFileDeleteAll(AsyncWebServerRequest* request)
 
 void WebApiFileClass::onFileUpload(AsyncWebServerRequest* request, String filename, size_t index, uint8_t* data, size_t len, bool final)
 {
-    if (!WebApi.checkCredentials(request)) {
-        return;
-    }
-
     if (!index) {
         // open the file on first call and store the file handle in the request object
         if (!request->hasParam("file")) {
@@ -179,10 +163,6 @@ void WebApiFileClass::onFileUpload(AsyncWebServerRequest* request, String filena
 
 void WebApiFileClass::onFileUploadFinish(AsyncWebServerRequest* request)
 {
-    if (!WebApi.checkCredentials(request)) {
-        return;
-    }
-
     // the request handler is triggered after the upload has finished...
     // create the response, add header, and send response
 
